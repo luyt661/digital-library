@@ -1,0 +1,66 @@
+services:
+  api-gateway:
+    build:
+      context: .
+      dockerfile: api-gateway/Dockerfile
+      target: build
+    command: mvn spring-boot:run -pl api-gateway
+    volumes:
+      - .:/app
+    environment:
+      - SPRING_DEVTOOLS_RESTART_ENABLED=true
+
+  book-catalog-service:
+    build:
+      context: .
+      dockerfile: book-catalog-service/Dockerfile
+      target: build # override to build stage
+    command: mvn spring-boot:run -pl book-catalog-service
+    volumes:
+      - .:/app
+    environment:
+      - SPRING_DEVTOOLS_RESTART_ENABLED=true
+
+  member-service:
+    build:
+      context: .
+      dockerfile: member-service/Dockerfile
+      target: build
+    command: mvn spring-boot:run -pl member-service
+    volumes:
+      - .:/app
+    environment:
+      - SPRING_DEVTOOLS_RESTART_ENABLED=true
+
+  loan-service:
+    build:
+      context: .
+      dockerfile: loan-service/Dockerfile
+      target: build
+    command: mvn spring-boot:run -pl loan-service
+    volumes:
+      - .:/app
+    environment:
+      - SPRING_DEVTOOLS_RESTART_ENABLED=true
+
+  fine-service:
+    build:
+      context: .
+      dockerfile: fine-service/Dockerfile
+      target: build
+    command: mvn spring-boot:run -pl fine-service
+    volumes:
+      - .:/app
+    environment:
+      - SPRING_DEVTOOLS_RESTART_ENABLED=true
+
+  notification-service:
+    build:
+      context: .
+      dockerfile: notification-service/Dockerfile
+      target: build
+    command: mvn spring-boot:run -pl notification-service
+    volumes:
+      - .:/app
+    environment:
+      - SPRING_DEVTOOLS_RESTART_ENABLED=true

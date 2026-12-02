@@ -1,0 +1,463 @@
+{
+  "info": {
+    "name": "Loan Service API",
+    "description": "Collection of all APIs for Loan Service",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080/api",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "YOUR_BEARER_TOKEN_HERE",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Loan General (Member)",
+      "item": [
+        {
+          "name": "Create Borrow Request",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"bookIds\": [1, 2]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/loans/requests",
+              "host": ["{{baseUrl}}"],
+              "path": ["loans", "requests"]
+            }
+          }
+        },
+        {
+          "name": "Create Reservation",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"bookId\": 1\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/loans/reservations",
+              "host": ["{{baseUrl}}"],
+              "path": ["loans", "reservations"]
+            }
+          }
+        },
+        {
+          "name": "Get My Reservations",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/loans/reservations",
+              "host": ["{{baseUrl}}"],
+              "path": ["loans", "reservations"]
+            }
+          }
+        },
+        {
+          "name": "Cancel Reservation",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/loans/reservations/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["loans", "reservations", "1"]
+            }
+          }
+        },
+        {
+          "name": "Renew Item",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/loans/1/items/1/renew",
+              "host": ["{{baseUrl}}"],
+              "path": ["loans", "1", "items", "1", "renew"]
+            }
+          }
+        },
+        {
+          "name": "Return Item",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/loans/1/items/1/return",
+              "host": ["{{baseUrl}}"],
+              "path": ["loans", "1", "items", "1", "return"]
+            }
+          }
+        },
+        {
+          "name": "Get Reading Stats",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/loans/me/reading-stats",
+              "host": ["{{baseUrl}}"],
+              "path": ["loans", "me", "reading-stats"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Member Personal Portals",
+      "item": [
+        {
+          "name": "Get My Active Loans",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/loans/member/active-loans",
+              "host": ["{{baseUrl}}"],
+              "path": ["loans", "member", "active-loans"]
+            }
+          }
+        },
+        {
+          "name": "Get My Active Loans Summary",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/loans/member/active-loans/summary",
+              "host": ["{{baseUrl}}"],
+              "path": ["loans", "member", "active-loans", "summary"]
+            }
+          }
+        },
+        {
+          "name": "Get My History",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/loans/member/history",
+              "host": ["{{baseUrl}}"],
+              "path": ["loans", "member", "history"]
+            }
+          }
+        },
+        {
+          "name": "Get My Borrow Requests",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/loans/member/borrow-requests",
+              "host": ["{{baseUrl}}"],
+              "path": ["loans", "member", "borrow-requests"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin: Borrow Requests",
+      "item": [
+        {
+          "name": "Get All Borrow Requests",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/borrow-requests?page=0&size=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["borrow-requests"],
+              "query": [
+                { "key": "page", "value": "0" },
+                { "key": "size", "value": "10" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Borrow Request Statistics",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/borrow-requests/statistics",
+              "host": ["{{baseUrl}}"],
+              "path": ["borrow-requests", "statistics"]
+            }
+          }
+        },
+        {
+          "name": "Approve Request",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/borrow-requests/1/approve",
+              "host": ["{{baseUrl}}"],
+              "path": ["borrow-requests", "1", "approve"]
+            }
+          }
+        },
+        {
+          "name": "Reject Request",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/borrow-requests/1/reject",
+              "host": ["{{baseUrl}}"],
+              "path": ["borrow-requests", "1", "reject"]
+            }
+          }
+        },
+        {
+          "name": "Assign Copy",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"copyId\": 10\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/borrow-requests/1/assign-copy",
+              "host": ["{{baseUrl}}"],
+              "path": ["borrow-requests", "1", "assign-copy"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin: Active Loans",
+      "item": [
+        {
+          "name": "Get Active Loans",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/loans/admin/active-loans",
+              "host": ["{{baseUrl}}"],
+              "path": ["loans", "admin", "active-loans"]
+            }
+          }
+        },
+        {
+          "name": "Get Active Loans Statistics",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/loans/admin/active-loans/statistics",
+              "host": ["{{baseUrl}}"],
+              "path": ["loans", "admin", "active-loans", "statistics"]
+            }
+          }
+        },
+        {
+          "name": "Return Loan",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/loans/admin/active-loans/1/return",
+              "host": ["{{baseUrl}}"],
+              "path": ["loans", "admin", "active-loans", "1", "return"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin: Ready For Pickup",
+      "item": [
+        {
+          "name": "Get Ready For Pickup",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/loans/admin/ready-for-pickup",
+              "host": ["{{baseUrl}}"],
+              "path": ["loans", "admin", "ready-for-pickup"]
+            }
+          }
+        },
+        {
+          "name": "Complete Pickup",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/loans/admin/ready-for-pickup/1/complete",
+              "host": ["{{baseUrl}}"],
+              "path": ["loans", "admin", "ready-for-pickup", "1", "complete"]
+            }
+          }
+        },
+        {
+          "name": "Update Barcode",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"barcode\": \"CPY-12345\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/loans/admin/ready-for-pickup/1/items/1/barcode",
+              "host": ["{{baseUrl}}"],
+              "path": ["loans", "admin", "ready-for-pickup", "1", "items", "1", "barcode"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin: Dashboard Stats",
+      "item": [
+        {
+          "name": "Active Count",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/loans/stats/active-count",
+              "host": ["{{baseUrl}}"],
+              "path": ["loans", "stats", "active-count"]
+            }
+          }
+        },
+        {
+          "name": "Returned Today",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/loans/stats/returned-today",
+              "host": ["{{baseUrl}}"],
+              "path": ["loans", "stats", "returned-today"]
+            }
+          }
+        },
+        {
+          "name": "Most Borrowed",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/loans/most-borrowed",
+              "host": ["{{baseUrl}}"],
+              "path": ["loans", "most-borrowed"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin: Borrowing Policies",
+      "item": [
+        {
+          "name": "Get Active Policy",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/admin/borrowing-policies/active",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "borrowing-policies", "active"]
+            }
+          }
+        },
+        {
+          "name": "Update Active Policy",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"maxBooksPerMember\": 5,\n  \"maxBorrowDays\": 14\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/admin/borrowing-policies/active",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "borrowing-policies", "active"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

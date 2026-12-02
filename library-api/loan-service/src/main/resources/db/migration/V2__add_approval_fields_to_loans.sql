@@ -1,0 +1,4 @@
+ALTER TABLE loans
+ADD COLUMN approved_by VARCHAR(255),
+ADD COLUMN approved_at TIMESTAMP,
+ADD COLUMN rejection_reason VARCHAR(255);

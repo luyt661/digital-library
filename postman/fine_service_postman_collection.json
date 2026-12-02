@@ -1,0 +1,226 @@
+{
+  "info": {
+    "name": "Fine Service API",
+    "description": "Collection of all APIs for Fine Service",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080/api",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "YOUR_BEARER_TOKEN_HERE",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Fines",
+      "item": [
+        {
+          "name": "Create Fine",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"memberId\": 1,\n  \"loanId\": 1,\n  \"amount\": 50000.0,\n  \"reason\": \"Overdue book return\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/fines",
+              "host": ["{{baseUrl}}"],
+              "path": ["fines"]
+            }
+          }
+        },
+        {
+          "name": "Create Payment",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"amount\": 50000.0,\n  \"paymentMethod\": \"CASH\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/fines/1/payments",
+              "host": ["{{baseUrl}}"],
+              "path": ["fines", "1", "payments"]
+            }
+          }
+        },
+        {
+          "name": "Get Member Fine Stats Batch",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/fines/stats/members-batch?memberIds=1,2,3",
+              "host": ["{{baseUrl}}"],
+              "path": ["fines", "stats", "members-batch"],
+              "query": [
+                { "key": "memberIds", "value": "1,2,3" }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "PayOS Integration",
+      "item": [
+        {
+          "name": "Create PayOS Payment Link",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fineId\": 1,\n  \"returnUrl\": \"http://localhost:5173/payment-success\",\n  \"cancelUrl\": \"http://localhost:5173/payment-cancel\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/fines/payos/pay",
+              "host": ["{{baseUrl}}"],
+              "path": ["fines", "payos", "pay"]
+            }
+          }
+        },
+        {
+          "name": "PayOS Webhook",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{ \"code\": \"00\", \"desc\": \"success\", \"data\": { \"orderCode\": 12345, \"amount\": 50000 } }"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/fines/payos/webhook",
+              "host": ["{{baseUrl}}"],
+              "path": ["fines", "payos", "webhook"]
+            }
+          }
+        },
+        {
+          "name": "Cancel PayOS Order",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/fines/payos/cancel/12345",
+              "host": ["{{baseUrl}}"],
+              "path": ["fines", "payos", "cancel", "12345"]
+            }
+          }
+        },
+        {
+          "name": "Verify PayOS Order",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/fines/payos/verify/12345",
+              "host": ["{{baseUrl}}"],
+              "path": ["fines", "payos", "verify", "12345"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Fine Policies",
+      "item": [
+        {
+          "name": "Get All Policies",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/admin/fine-policies",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "fine-policies"]
+            }
+          }
+        },
+        {
+          "name": "Get Active Policy",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/admin/fine-policies/active",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "fine-policies", "active"]
+            }
+          }
+        },
+        {
+          "name": "Update Active Policy",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"dailyRate\": 5000.0,\n  \"graceDays\": 1\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/admin/fine-policies/active",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "fine-policies", "active"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Internal Fines",
+      "item": [
+        {
+          "name": "Calculate Batch Fines (Internal)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "[\n  { \"loanId\": 1, \"memberId\": 1, \"overdueDays\": 5 }\n]"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/internal/fines/calculate-batch",
+              "host": ["{{baseUrl}}"],
+              "path": ["internal", "fines", "calculate-batch"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

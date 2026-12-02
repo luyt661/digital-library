@@ -1,0 +1,23 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: true
+  flyway:
+    enabled: false
+
+app:
+  jwt:
+    secret: dGVzdC1zZWNyZXQta2V5LWZvci11bml0LXRlc3RzLWFuZC1pbnRlZ3JhdGlvbi10ZXN0cw==
+    expiration-ms: 86400000
+  google:
+    client-id: test-google-client-id
+
+logging:
+  level:
+    com.library.member: DEBUG

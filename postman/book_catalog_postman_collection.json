@@ -1,0 +1,281 @@
+{
+  "info": {
+    "name": "Book Catalog Service API",
+    "description": "Collection of all APIs for Book Catalog Service",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080/api",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "YOUR_BEARER_TOKEN_HERE",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Books",
+      "item": [
+        {
+          "name": "Get Book by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/books/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["books", "1"]
+            }
+          }
+        },
+        {
+          "name": "Search Books",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/books/search?keyword=harry&page=0&size=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["books", "search"],
+              "query": [
+                { "key": "keyword", "value": "harry" },
+                { "key": "page", "value": "0" },
+                { "key": "size", "value": "10" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Book Details",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/books/1/details",
+              "host": ["{{baseUrl}}"],
+              "path": ["books", "1", "details"]
+            }
+          }
+        },
+        {
+          "name": "Get Available Copies",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/books/1/available-copies",
+              "host": ["{{baseUrl}}"],
+              "path": ["books", "1", "available-copies"]
+            }
+          }
+        },
+        {
+          "name": "Check ISBN Exists",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/books/check-isbn?isbn=123456789",
+              "host": ["{{baseUrl}}"],
+              "path": ["books", "check-isbn"],
+              "query": [
+                { "key": "isbn", "value": "123456789" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Admin Books",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/books/admin",
+              "host": ["{{baseUrl}}"],
+              "path": ["books", "admin"]
+            }
+          }
+        },
+        {
+          "name": "Update Book Status",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\": \"INACTIVE\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/books/1/status",
+              "host": ["{{baseUrl}}"],
+              "path": ["books", "1", "status"]
+            }
+          }
+        },
+        {
+          "name": "Upload Book Image",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": []
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/books/upload-image",
+              "host": ["{{baseUrl}}"],
+              "path": ["books", "upload-image"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Book Copies",
+      "item": [
+        {
+          "name": "Get Copy By Barcode",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/bookcopies/barcode/CPY-12345",
+              "host": ["{{baseUrl}}"],
+              "path": ["bookcopies", "barcode", "CPY-12345"]
+            }
+          }
+        },
+        {
+          "name": "Check Availability",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/bookcopies/availability?bookId=1",
+              "host": ["{{baseUrl}}"],
+              "path": ["bookcopies", "availability"],
+              "query": [
+                { "key": "bookId", "value": "1" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Reserve Batch Copies",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"bookIds\": [1, 2]}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/bookcopies/reserve-batch",
+              "host": ["{{baseUrl}}"],
+              "path": ["bookcopies", "reserve-batch"]
+            }
+          }
+        },
+        {
+          "name": "Update Copy Status",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\": \"LOST\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/books/copies/1/status",
+              "host": ["{{baseUrl}}"],
+              "path": ["books", "copies", "1", "status"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Categories",
+      "item": [
+        {
+          "name": "Get Categories",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/categories",
+              "host": ["{{baseUrl}}"],
+              "path": ["categories"]
+            }
+          }
+        },
+        {
+          "name": "Get Category Stats",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/categories/stats",
+              "host": ["{{baseUrl}}"],
+              "path": ["categories", "stats"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Authors & Publishers",
+      "item": [
+        {
+          "name": "Get Authors",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/authors",
+              "host": ["{{baseUrl}}"],
+              "path": ["authors"]
+            }
+          }
+        },
+        {
+          "name": "Get Publishers",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/publishers",
+              "host": ["{{baseUrl}}"],
+              "path": ["publishers"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

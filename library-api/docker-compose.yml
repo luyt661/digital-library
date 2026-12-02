@@ -1,0 +1,235 @@
+services:
+  # ==========================================
+  # DATABASES
+  # ==========================================
+  book-catalog-db:
+    image: postgres:17-alpine
+    container_name: book-catalog-db
+    environment:
+      POSTGRES_DB: book_catalog_db
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "5433:5432"
+    volumes:
+      - book_catalog_data:/var/lib/postgresql/data
+    networks:
+      - library-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d book_catalog_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  member-db:
+    image: postgres:17-alpine
+    container_name: member-db
+    environment:
+      POSTGRES_DB: member_db
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "5434:5432"
+    volumes:
+      - member_data:/var/lib/postgresql/data
+    networks:
+      - library-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d member_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  loan-db:
+    image: postgres:17-alpine
+    container_name: loan-db
+    environment:
+      POSTGRES_DB: loan_db
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "5435:5432"
+    volumes:
+      - loan_data:/var/lib/postgresql/data
+    networks:
+      - library-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d loan_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  fine-db:
+    image: postgres:17-alpine
+    container_name: fine-db
+    environment:
+      POSTGRES_DB: fine_db
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "5436:5432"
+    volumes:
+      - fine_data:/var/lib/postgresql/data
+    networks:
+      - library-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d fine_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  notification-db:
+    image: postgres:17-alpine
+    container_name: notification-db
+    environment:
+      POSTGRES_DB: notification_db
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "5437:5432"
+    volumes:
+      - notification_data:/var/lib/postgresql/data
+    networks:
+      - library-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d notification_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # ==========================================
+  # APPLICATIONS
+  # ==========================================
+  api-gateway:
+    build:
+      context: .
+      dockerfile: api-gateway/Dockerfile
+    container_name: api-gateway
+    ports:
+      - "8080:8080"
+    environment:
+      - JWT_SECRET=${JWT_SECRET}
+      - BOOK_CATALOG_SERVICE_URL=http://book-catalog-service:8081
+      - MEMBER_SERVICE_URL=http://member-service:8082
+      - LOAN_SERVICE_URL=http://loan-service:8083
+      - FINE_SERVICE_URL=http://fine-service:8084
+      - NOTIFICATION_SERVICE_URL=http://notification-service:8085
+    networks:
+      - library-network
+
+  book-catalog-service:
+    build:
+      context: .
+      dockerfile: book-catalog-service/Dockerfile
+    container_name: book-catalog-service
+    ports:
+      - "8081:8081"
+    environment:
+      - DB_URL=jdbc:postgresql://book-catalog-db:5432/book_catalog_db
+      - DB_USER=${DB_USER}
+      - DB_PASSWORD=${DB_PASSWORD}
+      - JWT_SECRET=${JWT_SECRET}
+      - CLOUDINARY_CLOUD_NAME=${CLOUDINARY_CLOUD_NAME}
+      - CLOUDINARY_API_KEY=${CLOUDINARY_API_KEY}
+      - CLOUDINARY_API_SECRET=${CLOUDINARY_API_SECRET}
+    networks:
+      - library-network
+    depends_on:
+      book-catalog-db:
+        condition: service_healthy
+
+  member-service:
+    build:
+      context: .
+      dockerfile: member-service/Dockerfile
+    container_name: member-service
+    ports:
+      - "8082:8082"
+    environment:
+      - DB_URL=jdbc:postgresql://member-db:5432/member_db
+      - DB_USER=${DB_USER}
+      - DB_PASSWORD=${DB_PASSWORD}
+      - GOOGLE_CLIENT_ID=${GOOGLE_CLIENT_ID}
+      - JWT_SECRET=${JWT_SECRET}
+      - SEED_ADMIN_EMAIL=${SEED_ADMIN_EMAIL}
+      - AVATAR_UPLOAD_DIR=/app/uploads/avatars
+    volumes:
+      - member_avatar_data:/app/uploads/avatars
+    networks:
+      - library-network
+    depends_on:
+      member-db:
+        condition: service_healthy
+
+  loan-service:
+    build:
+      context: .
+      dockerfile: loan-service/Dockerfile
+    container_name: loan-service
+    ports:
+      - "8083:8083"
+    environment:
+      - DB_URL=jdbc:postgresql://loan-db:5432/loan_db
+      - DB_USER=${DB_USER}
+      - DB_PASSWORD=${DB_PASSWORD}
+      - MEMBER_SERVICE_URL=http://member-service:8082
+      - BOOK_CATALOG_SERVICE_URL=http://book-catalog-service:8081
+      - FINE_SERVICE_URL=http://fine-service:8084
+      - NOTIFICATION_SERVICE_URL=http://notification-service:8085
+      - JWT_SECRET=${JWT_SECRET}
+    networks:
+      - library-network
+    depends_on:
+      loan-db:
+        condition: service_healthy
+
+  fine-service:
+    build:
+      context: .
+      dockerfile: fine-service/Dockerfile
+    container_name: fine-service
+    ports:
+      - "8084:8084"
+    environment:
+      - DB_URL=jdbc:postgresql://fine-db:5432/fine_db
+      - DB_USER=${DB_USER}
+      - DB_PASSWORD=${DB_PASSWORD}
+      - JWT_SECRET=${JWT_SECRET}
+      - PAYOS_CLIENT_ID=${PAYOS_CLIENT_ID}
+      - PAYOS_API_KEY=${PAYOS_API_KEY}
+      - PAYOS_CHECKSUM_KEY=${PAYOS_CHECKSUM_KEY}
+    networks:
+      - library-network
+    depends_on:
+      fine-db:
+        condition: service_healthy
+
+  notification-service:
+    build:
+      context: .
+      dockerfile: notification-service/Dockerfile
+    container_name: notification-service
+    ports:
+      - "8085:8085"
+    environment:
+      - DB_URL=jdbc:postgresql://notification-db:5432/notification_db
+      - DB_USER=${DB_USER}
+      - DB_PASSWORD=${DB_PASSWORD}
+      - JWT_SECRET=${JWT_SECRET}
+    networks:
+      - library-network
+    depends_on:
+      notification-db:
+        condition: service_healthy
+
+networks:
+  library-network:
+    driver: bridge
+
+volumes:
+  book_catalog_data:
+  member_data:
+  member_avatar_data:
+  loan_data:
+  fine_data:
+  notification_data:

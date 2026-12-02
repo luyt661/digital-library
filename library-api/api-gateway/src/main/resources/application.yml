@@ -1,0 +1,132 @@
+server:
+  port: 8080
+
+jwt:
+  secret: ${JWT_SECRET:defaultSecretKeyWhichIsVeryLongAndSecureEnoughForLocalDev12345}
+
+springdoc:
+  swagger-ui:
+    urls:
+      - name: Book Catalog Service
+        url: /api/books/v3/api-docs
+      - name: Member Service
+        url: /api/members/v3/api-docs
+      - name: Loan Service
+        url: /api/loans/v3/api-docs
+      - name: Fine Service
+        url: /api/fines/v3/api-docs
+      - name: Notification Service
+        url: /api/notifications/v3/api-docs
+
+spring:
+  application:
+    name: api-gateway
+
+  autoconfigure:
+    exclude: org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration, org.springframework.boot.autoconfigure.orm.jpa.HibernateJpaAutoConfiguration
+
+  cloud:
+    gateway:
+      routes:
+        - id: book-catalog-service
+          uri: ${BOOK_CATALOG_SERVICE_URL:http://localhost:8081}
+          predicates:
+            - name: Path
+              args:
+                patterns:
+                  - /api/books/**
+                  - /api/bookcopies/**
+                  - /api/authors/**
+                  - /api/categories/**
+                  - /api/publishers/**
+
+        - id: notification-service-preferences
+          uri: ${NOTIFICATION_SERVICE_URL:http://localhost:8085}
+          predicates:
+            - name: Path
+              args:
+                patterns:
+                  - /api/members/{memberId}/preferences
+                  - /api/members/{memberId}/preferences/**
+          order: -1
+
+        - id: member-service
+          uri: ${MEMBER_SERVICE_URL:http://localhost:8082}
+          predicates:
+            - name: Path
+              args:
+                patterns:
+                  - /api/auth/**
+                  - /api/admin/members/**
+                  - /api/members/**
+
+        - id: loan-service
+          uri: ${LOAN_SERVICE_URL:http://localhost:8083}
+          predicates:
+            - name: Path
+              args:
+                patterns:
+                  - /api/loans/**
+                  - /api/borrow-requests/**
+                  - /api/admin/borrowing-policies/**
+
+        - id: fine-service
+          uri: ${FINE_SERVICE_URL:http://localhost:8084}
+          predicates:
+            - name: Path
+              args:
+                patterns:
+                  - /api/fines/**
+                  - /api/admin/fine-policies/**
+
+        - id: notification-service
+          uri: ${NOTIFICATION_SERVICE_URL:http://localhost:8085}
+          predicates:
+            - Path=/api/notifications/**
+
+
+logging:
+  level:
+    org.springframework.cloud.gateway: TRACE
+    org.springframework.http.server.reactive: DEBUG
+
+resilience4j.circuitbreaker:
+  configs:
+    default:
+      slidingWindowSize: 5
+      failureRateThreshold: 50
+      waitDurationInOpenState: 10s
+      permittedNumberOfCallsInHalfOpenState: 3
+  instances:
+    bookCatalogCircuitBreaker:
+      baseConfig: default
+    memberCircuitBreaker:
+      baseConfig: default
+    loanCircuitBreaker:
+      baseConfig: default
+    fineCircuitBreaker:
+      baseConfig: default
+    notificationCircuitBreaker:
+      baseConfig: default
+
+resilience4j.timelimiter:
+  configs:
+    default:
+      timeoutDuration: 3s
+
+
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,gateway,prometheus
+  endpoint:
+    health:
+      show-details: always
+  tracing:
+    sampling:
+      probability: 1.0
+  zipkin:
+    tracing:
+      endpoint: "http://localhost:9411/api/v2/spans"

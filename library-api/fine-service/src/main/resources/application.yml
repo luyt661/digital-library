@@ -1,0 +1,33 @@
+server:
+  port: 8084
+
+spring:
+  application:
+    name: fine-service
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5436/fine_db}
+    username: ${DB_USER:library_user}
+    password: ${DB_PASSWORD:library_password}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:defaultSecretKeyWhichIsVeryLongAndSecureEnoughForLocalDev12345}
+
+payos:
+  client-id: ${PAYOS_CLIENT_ID:YOUR_PAYOS_CLIENT_ID}
+  api-key: ${PAYOS_API_KEY:YOUR_PAYOS_API_KEY}
+  checksum-key: ${PAYOS_CHECKSUM_KEY:YOUR_PAYOS_CHECKSUM_KEY}
